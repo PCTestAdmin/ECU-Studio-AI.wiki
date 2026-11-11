@@ -66,7 +66,15 @@ Der Export-/Preflight-Bericht trennt sechs Dinge:
 
 Auch wenn alle Prüffelder eines **Teilprofils** stimmen, darf daraus kein grüner Gesamtstatus abgeleitet werden. Ohne vollständige Abdeckung bleibt eine geänderte Datei entsprechend gekennzeichnet.
 
-## 6. Häufige Fragen
+## 6. In Vorbereitung – noch nicht veröffentlicht
+
+Die folgenden Änderungen sind umgesetzt und getestet, aber **noch nicht freigegeben**. Version 1.20.0 verhält sich wie oben beschrieben. Einzelheiten und Nachweise stehen in den Pull Requests.
+
+- **Weitere ME7-Prüfsummen, nur Prüfung** ([PR #26](https://github.com/PCTestAdmin/ECU-Studio-AI/pull/26)): ROMSYS, CRC-Tabelle, Hauptdaten-Prüfsumme und Hauptprogramm. Sie sind an einem Original gemessen, nicht unabhängig validiert, und werden **nie automatisch korrigiert**. Der Status bleibt „Unvollständige Prüfung“.
+- **Korrektur nie auf Kosten stimmender Prüfsummen:** Würde eine Korrektur eine bisher stimmende Prüfsumme falsch machen, wird sie verweigert. Bleiben nicht korrigierbare Prüfsummen falsch, warnt die Vorschau, und die Datei bleibt „Unterstützt und ungültig“.
+- **Signaturstatus** ([PR #27](https://github.com/PCTestAdmin/ECU-Studio-AI/pull/27)): sechs klar getrennte Zustände. „Gültig“ gibt es nur nach einer echten kryptografischen Prüfung mit einem vertrauenswürdigen Schlüssel, nie mit einem Schlüssel aus der Datei selbst. Für keine Steuergerätefamilie liegt bisher ein solcher Schlüssel vor. Deshalb ändert sich an der Anzeige echter Dateien nichts.
+
+## 7. Häufige Fragen
 
 **Warum ist meine unveränderte Originaldatei „unvollständig“?** Weil das Programm weitere Prüfungen dieser Familie noch nicht abdeckt. Übereinstimmende Einzelprüfsummen genügen nicht.
 

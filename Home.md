@@ -6,6 +6,12 @@
 
 > **Wichtig:** ECU Studio AI erteilt **keine Flashfreigabe**. Ein erkannter Kennfeld-Kandidat ist kein bestätigtes Kennfeld. Auch eine erfolgreiche Checksummen-Teilprüfung bedeutet nicht, dass eine bearbeitete Datei flashbereit ist.
 
+## 📖 Anleitungen im Wiki
+
+- [🔎 Kennfelderkennung – Funde und X-/Y-Achsen prüfen](https://github.com/PCTestAdmin/ECU-Studio-AI/wiki/Kennfelderkennung)
+- [✏️ Kennfeldeditor – Daten sicher bearbeiten und vergleichen](https://github.com/PCTestAdmin/ECU-Studio-AI/wiki/Kennfeldeditor)
+- [🛡️ Checksummen & Integrität – Status, Korrektur und Preflight](https://github.com/PCTestAdmin/ECU-Studio-AI/wiki/Checksummen-und-Integritaet)
+
 ## 🚀 Schnellstart
 
 1. Lade die neueste Version auf der [Release-Seite](https://github.com/PCTestAdmin/ECU-Studio-AI/releases/latest) herunter:

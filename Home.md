@@ -48,9 +48,9 @@ Version 1.20.0 unterstützt bestimmte Bosch-Multipoint-Tabellen (ME7.x, ME9, MED
 
 Updates können in der Anwendung über **Einstellungen → Jetzt nach Updates suchen** geprüft werden. Das Programm kontrolliert beim Download die veröffentlichten Prüfsummen und unterstützt die Wiederherstellung der vorherigen Version.
 
-Bekannt bei **1.20.0**: Nach einem In-App-Update können bei späterer Deinstallation neu hinzugekommene Programmdateien zurückbleiben. Außerdem ist die EXE nicht digital signiert.
+Bekannt bei **1.20.0**: Nach einem In-App-Update können bei späterer Deinstallation neu hinzugekommene Programmdateien zurückbleiben. Außerdem ist die EXE nicht digital signiert. Den vollständigen Stand findest du in den [Release Notes](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/RELEASE_NOTES_1.20.0.md).
 
-> **In Vorbereitung für 1.20.1 – noch nicht veröffentlicht:** Ein Fix für die Rückstände ist umgesetzt und auf Windows Server 2022 und 2025 getestet ([PR #24](https://github.com/PCTestAdmin/ECU-Studio-AI/pull/24)). Er wirkt erst, sobald eine Installation einmal mit 1.20.1 oder neuer aktualisiert oder neu installiert wurde; der bereits veröffentlichte Deinstaller von 1.20.0 bleibt unverändert. Bis dahin kannst du nach einer Deinstallation den Ordner `%LOCALAPPDATA%\Programs\ECU-Studio-AI` von Hand löschen. Deine Projekte und Einstellungen liegen außerhalb dieses Ordners. Den vollständigen Stand findest du in den [Release Notes](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/RELEASE_NOTES_1.20.0.md).
+> **In Vorbereitung für 1.20.1 – noch nicht veröffentlicht:** Ein Fix für die Rückstände ist umgesetzt und auf Windows Server 2022 und 2025 getestet ([PR #24](https://github.com/PCTestAdmin/ECU-Studio-AI/pull/24)). Er wirkt erst, wenn der Installer ab 1.20.1 einmal ausgeführt wurde oder ein Update von einer bereits installierten 1.20.1 aus erfolgt. Das In-App-Update von 1.20.0 auf 1.20.1 läuft noch mit dem alten Updater, und der veröffentlichte Deinstaller von 1.20.0 bleibt unverändert. Bis dahin kannst du nach einer Deinstallation den Ordner `%LOCALAPPDATA%\Programs\ECU-Studio-AI` von Hand löschen. Deine Projekte und Einstellungen liegen außerhalb dieses Ordners.
 
 ## 📚 Weiterführende Links
 

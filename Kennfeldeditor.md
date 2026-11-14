@@ -65,4 +65,4 @@ Falls eine neue Datei geladen wird, dürfen weder alte Formularfelder noch ausst
 
 **Weiterlesen:** [Kennfeldpakete](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/MAP_PACK.md) · [ECU-Unterstützung](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/ECU_SUPPORT.md) · [Release Notes 1.20.0](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/RELEASE_NOTES_1.20.0.md)
 
-*Stand: ECU Studio AI 1.20.0 · 11.11.2026*
+*Stand: ECU Studio AI 1.20.1 · 14.11.2026 (Kennfeldeditor gegenüber 1.20.0 unverändert)*

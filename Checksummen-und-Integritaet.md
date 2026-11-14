@@ -60,15 +60,15 @@ Der Export-/Preflight-Bericht trennt sechs Dinge:
 1. Profil-Prüffelder
 2. Bekannte Prüfsummen
 3. Vollständigkeit der Checksummenabdeckung
-4. Digitale Signaturen (**nicht geprüft**)
+4. Digitale Signaturen (getrennt ausgewiesen; ohne vertrauenswürdigen Schlüssel **nicht verifiziert**)
 5. Preflight-Ergebnis
 6. Flashfreigabe (**immer: keine**)
 
 Auch wenn alle Prüffelder eines **Teilprofils** stimmen, darf daraus kein grüner Gesamtstatus abgeleitet werden. Ohne vollständige Abdeckung bleibt eine geänderte Datei entsprechend gekennzeichnet.
 
-## 6. In Vorbereitung – noch nicht veröffentlicht
+## 6. Neu in 1.20.1
 
-Die folgenden Änderungen sind umgesetzt und getestet, aber **noch nicht freigegeben**. Version 1.20.0 verhält sich wie oben beschrieben. Einzelheiten und Nachweise stehen in den Pull Requests.
+Veröffentlicht am 14.11.2026 mit [Release v1.20.1](https://github.com/PCTestAdmin/ECU-Studio-AI/releases/tag/v1.20.1) ([Release Notes](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/RELEASE_NOTES_1.20.1.md)). Einzelheiten und Nachweise stehen in den Pull Requests.
 
 - **Weitere ME7-Prüfsummen, nur Prüfung** ([PR #26](https://github.com/PCTestAdmin/ECU-Studio-AI/pull/26)): ROMSYS, CRC-Tabelle, Hauptdaten-Prüfsumme und Hauptprogramm. Sie sind an einem Original gemessen, nicht unabhängig validiert, und werden **nie automatisch korrigiert**. Der Status bleibt „Unvollständige Prüfung“.
 - **Korrektur nie auf Kosten stimmender Prüfsummen:** Würde eine Korrektur eine bisher stimmende Prüfsumme falsch machen, wird sie verweigert. Bleiben nicht korrigierbare Prüfsummen falsch, warnt die Vorschau, und die Datei bleibt „Unterstützt und ungültig“.
@@ -80,10 +80,10 @@ Die folgenden Änderungen sind umgesetzt und getestet, aber **noch nicht freigeg
 
 **Warum fehlt „Korrekturvorschau“ oder ist sie gesperrt?** Verfahren, Identifikation oder Originalbeleg reichen für eine sichere Korrektur nicht aus; bei EDC16/EDC17 fehlt der erforderliche OEM-Nachweis.
 
-**Sind Signaturen dasselbe wie Checksummen?** Nein. Prüfsummen erkennen bestimmte Änderungen/Fehler. Digitale Signaturen belegen kryptografische Authentizität und werden von ECU Studio AI nicht verifiziert.
+**Sind Signaturen dasselbe wie Checksummen?** Nein. Prüfsummen erkennen bestimmte Änderungen/Fehler. Digitale Signaturen belegen kryptografische Authentizität. ECU Studio AI weist sie getrennt aus; verifiziert ist bisher keine, weil für keine Steuergerätefamilie ein vertrauenswürdiger Schlüssel vorliegt.
 
 **Darf ich die Datei nach der Korrektur flashen?** Diese Entscheidung kann das Programm nicht treffen. Eine zusätzliche fachliche, technische und gegebenenfalls rechtliche Prüfung bleibt erforderlich.
 
-**Technische Details und Nachweise:** [docs/CHECKSUMMEN.md](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/CHECKSUMMEN.md) · [ECU-Unterstützung](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/ECU_SUPPORT.md) · [Release Notes 1.20.0](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/RELEASE_NOTES_1.20.0.md)
+**Technische Details und Nachweise:** [docs/CHECKSUMMEN.md](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/CHECKSUMMEN.md) · [ECU-Unterstützung](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/ECU_SUPPORT.md) · [Release Notes 1.20.1](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/RELEASE_NOTES_1.20.1.md) · [Release Notes 1.20.0](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/RELEASE_NOTES_1.20.0.md)
 
-*Stand: ECU Studio AI 1.20.0 · 11.11.2026*
+*Stand: ECU Studio AI 1.20.1 · 14.11.2026*

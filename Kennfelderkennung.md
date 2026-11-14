@@ -65,4 +65,4 @@ Die Architektur-, Text- und Zeigerfilter reduzieren bestimmte Fehlfunde, können
 
 **Referenzen:** [ECU-Unterstützung](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/ECU_SUPPORT.md) · [Messungen und Fortschritt](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/PROGRESS.md) · [Modellkarte](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/MODELLKARTE.md)
 
-*Stand: ECU Studio AI 1.20.0 · 11.11.2026*
+*Stand: ECU Studio AI 1.20.1 · 14.11.2026 (Kennfelderkennung gegenüber 1.20.0 unverändert)*

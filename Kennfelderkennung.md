@@ -24,7 +24,7 @@ Ein abgebrochener Scan übernimmt keine unfertigen Ergebnisse. Bei manchen Datei
 | **Strukturbeleg** | Datensatzkopf, Achsen-Array oder andere zusammenhängende Struktur weist auf eine Tabelle hin. | Sind Dimensionen und Stützstellen plausibel? Stimmen Werte und Datentyp? |
 | **Datenmuster-Vermutung** | Werte bilden ein raster- oder rampenähnliches Muster, ohne starken zusätzlichen Beleg. | Besonders sorgfältig kontrollieren; hier sind viele Fehlfunde möglich. |
 
-**Die Belegstufe ist keine Trefferwahrscheinlichkeit.** Seit 1.19.0 zeigt die Anwendung für solche Funde keine nicht ausreichend abgesicherten Prozentwerte mehr an. Reine Datenmuster-Vermutungen liegen in der Prüfliste in einer eigenen, standardmäßig eingeklappten Gruppe; darin können auch echte Kennfelder sein.
+**Die Belegstufe ist keine Trefferwahrscheinlichkeit.** Seit 1.19.0 zeigt die Anwendung für solche Funde keine nicht ausreichend abgesicherten Prozentwerte mehr an. Reine Datenmuster-Vermutungen liegen in der Prüfliste in einer eigenen Gruppe nach den belegten Funden. Sie ist beim Öffnen sichtbar und lässt sich einklappen; darin können auch echte Kennfelder sein.
 
 ## 3. X- und Y-Achse verstehen
 

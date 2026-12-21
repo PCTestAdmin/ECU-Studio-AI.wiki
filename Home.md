@@ -77,9 +77,19 @@ Siehe [Checksummen & Integrität](https://github.com/PCTestAdmin/ECU-Studio-AI/w
 
 Bitte keine Firmware, proprietären Definitionsdateien, persönlichen Daten oder Zugangsdaten in öffentlichen Meldungen teilen.
 
-## 🗺️ Ausblick auf v1.22 – in Entwicklung
+## 🗺️ Vorschau auf v1.22 · noch nicht veröffentlicht
 
-Die nächste Version befindet sich in Entwicklung und ist **noch nicht veröffentlicht**. Geplant sind unter anderem verbesserte Kennfelderkennung und Achsensuche (experimentelle Verfahren), ein freiwilliges Community Center mit Feedback-Funktionen und Russisch als dritte Sprache. Die [öffentliche Vorschau](https://github.com/PCTestAdmin/ECU-Studio-AI/pull/65) zeigt den bisherigen Stand; sie ist kein Release und keine Zusage zur Erkennungsqualität auf realer Firmware.
+Die [stabile Version v1.21.0](https://github.com/PCTestAdmin/ECU-Studio-AI/releases/tag/v1.21.0) enthält die folgenden Neuerungen noch nicht. Ein Veröffentlichungstermin steht aus.
+
+| In Entwicklung | Was die Vorschau zeigt |
+| --- | --- |
+| [Community Center](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/PREVIEW_1.22.de.md#community-center) | Meldungen lokal entwerfen und vor dem Teilen prüfen. Die GitHub-Anmeldung ist freiwillig. Öffentliche Issues dürfen keine vertraulichen Daten enthalten. |
+| [Experimentelle Kennfelderkennung](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/PREVIEW_1.22.de.md#synthetischer-vergleich) | Lesart-Suche und Tiefenscan sind in der Vorschau standardmäßig deaktiviert. v113 bleibt das Standardmodell. |
+| [Russische Oberfläche](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/ROADMAP.md) | Als dritte Sprache geplant. Die stabile Ausgabe unterstützt Deutsch und Englisch. |
+
+**So liest du die Messwerte**
+
+Der Tiefenscan in dev2 fand 482 von 1.357 künstlich erzeugten Kennfeldern exakt und lieferte 486 Fehlfunde. Das entspricht 22 zusätzlichen exakten Treffern gegenüber dev1. Alle zusätzlichen Treffer stammen aus einem der beiden Generatoren. Diese Messung erlaubt keine Aussage zur Trefferquote auf realen Steuergeräten.
 
 ## 📚 Weiterführende Dokumentation
 
@@ -95,6 +105,8 @@ Die nächste Version befindet sich in Entwicklung und ist **noch nicht veröffen
 
 ## English
 
-ECU Studio AI is a free, GPL-3.0 open-source ECU/TCU calibration workbench for Windows. No password, licence key, activation or account is required to use the stable version. Download the [official release](https://github.com/PCTestAdmin/ECU-Studio-AI/releases/latest), read the [English documentation](https://github.com/PCTestAdmin/ECU-Studio-AI#readme) and [v1.21.0 release notes](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.21.0/docs/RELEASE_NOTES_1.21.0.md#english). Map detections are unreviewed hypotheses; checksum support is partial, OEM signatures are not verified, and **no flashing approval is provided**. The upcoming v1.22 is in development.
+ECU Studio AI is a free, GPL-3.0 open-source ECU/TCU calibration workbench for Windows. No password, licence key, activation or account is required to use the stable version. Download the [official release](https://github.com/PCTestAdmin/ECU-Studio-AI/releases/latest), read the [English documentation](https://github.com/PCTestAdmin/ECU-Studio-AI#readme) and [v1.21.0 release notes](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.21.0/docs/RELEASE_NOTES_1.21.0.md#english). Map detections are unreviewed hypotheses. Checksum support is partial, OEM signatures are not verified, and **no flashing approval is provided**.
+
+**Version 1.22 is in development and has not been released.** The [English preview](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/PREVIEW_1.22.md) covers the optional Community Center, plans for Russian language support and experimental map detection. The benchmarks use synthetic images. They cannot predict results on real firmware.
 
 *Dokumentationsstand: 21. Dezember 2026 · stabile Version 1.21.0*

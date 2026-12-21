@@ -1,73 +1,100 @@
 # ECU Studio AI – Dokumentation
 
-**ECU Studio AI** ist eine quelloffene Kalibrier-Workbench für Motor- und Getriebesteuergeräte unter Windows. Das Programm hilft, Kennfelder zu finden, zu untersuchen, zu vergleichen und nachvollziehbar zu bearbeiten – auch ohne vollständige Steuergeräte-Definition.
+[Deutsch](#ecu-studio-ai--dokumentation) · [English](#english) · [Projekt auf GitHub](https://github.com/PCTestAdmin/ECU-Studio-AI)
 
-**Aktuelle Version:** [v1.20.1 herunterladen](https://github.com/PCTestAdmin/ECU-Studio-AI/releases/latest) ([Release v1.20.1](https://github.com/PCTestAdmin/ECU-Studio-AI/releases/tag/v1.20.1), veröffentlicht am 14.11.2026) · [Quellcode & README](https://github.com/PCTestAdmin/ECU-Studio-AI) · [Änderungen](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/CHANGELOG.md)
+**ECU Studio AI** ist eine kostenlose, quelloffene Kalibrier-Workbench für Motor- und Getriebesteuergeräte unter Windows. Sie hilft dabei, Kennfelder zu finden, zu untersuchen, zu vergleichen und nachvollziehbar zu bearbeiten – auch ohne vollständige Steuergeräte-Definition.
 
-> **Wichtig:** ECU Studio AI erteilt **keine Flashfreigabe**. Ein erkannter Kennfeld-Kandidat ist kein bestätigtes Kennfeld. Auch eine erfolgreiche Checksummen-Teilprüfung bedeutet nicht, dass eine bearbeitete Datei flashbereit ist.
+| | |
+| --- | --- |
+| **Stabile Version** | [v1.21.0](https://github.com/PCTestAdmin/ECU-Studio-AI/releases/tag/v1.21.0) · veröffentlicht am 03.12.2026 |
+| **Download** | [Offizielle Windows-Releases](https://github.com/PCTestAdmin/ECU-Studio-AI/releases/latest) · Installer oder portable ZIP |
+| **System & Sprachen** | Windows 10/11 x64 · Deutsch / English |
+| **Lizenz** | [GNU GPL-3.0](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.21.0/LICENSE) · kein Passwort, Lizenzschlüssel, Konto oder Abonnement zur Nutzung erforderlich |
+
+> **Wichtig:** ECU Studio AI erteilt **keine Flashfreigabe**. Automatisch erkannte Kennfelder, Achsen und Datentypen sind ungeprüfte Vorschläge. Eine erfolgreiche Checksummen-Teilprüfung bedeutet nicht, dass eine bearbeitete Datei flashbereit ist.
 
 ## 📖 Anleitungen im Wiki
 
-- [🔎 Kennfelderkennung – Funde und X-/Y-Achsen prüfen](https://github.com/PCTestAdmin/ECU-Studio-AI/wiki/Kennfelderkennung)
-- [✏️ Kennfeldeditor – Daten sicher bearbeiten und vergleichen](https://github.com/PCTestAdmin/ECU-Studio-AI/wiki/Kennfeldeditor)
+- [🔎 Kennfelderkennung – Funde, Datentypen und X-/Y-Achsen prüfen](https://github.com/PCTestAdmin/ECU-Studio-AI/wiki/Kennfelderkennung)
+- [✏️ Kennfeldeditor – Daten kontrolliert bearbeiten und vergleichen](https://github.com/PCTestAdmin/ECU-Studio-AI/wiki/Kennfeldeditor)
 - [🛡️ Checksummen & Integrität – Status, Korrektur und Preflight](https://github.com/PCTestAdmin/ECU-Studio-AI/wiki/Checksummen-und-Integritaet)
 
 ## 🚀 Schnellstart
 
-1. Lade die neueste Version auf der [Release-Seite](https://github.com/PCTestAdmin/ECU-Studio-AI/releases/latest) herunter:
+1. Lade die gewünschte Datei **direkt von den [offiziellen Releases](https://github.com/PCTestAdmin/ECU-Studio-AI/releases/latest)** herunter:
    - **Setup EXE:** reguläre Installation.
-   - **Windows-x64-ZIP:** portable Version, entpacken und `ECU-Studio-AI.exe` starten.
-2. Vergleiche bei Bedarf die SHA-256-Prüfsumme mit der beiliegenden `.sha256`-Datei. Die Windows-EXE ist derzeit nicht Authenticode-signiert.
-3. Starte ECU Studio AI und wähle **Datei → BIN öffnen …**.
-4. Zum risikofreien Kennenlernen nutze die [synthetischen Demo-Dateien](https://github.com/PCTestAdmin/ECU-Studio-AI/tree/main/examples/demo) statt echter Steuergeräte-Dateien.
+   - **Windows-x64-ZIP:** entpacken und `ECU-Studio-AI.exe` starten.
+2. Prüfe den SHA-256-Wert des Downloads gegen die veröffentlichte `.sha256`-Datei. Die Herkunft des Builds kann zusätzlich mit `gh attestation verify <Datei> --repo PCTestAdmin/ECU-Studio-AI` geprüft werden.
+3. Starte die Anwendung und wähle **Datei → BIN öffnen …**.
+4. Zum Kennenlernen ohne Änderung echter Steuergeräte-Dateien nutze die [synthetischen Demo-Dateien](https://github.com/PCTestAdmin/ECU-Studio-AI/tree/v1.21.0/examples/demo).
+5. Starte einen Scan, überprüfe die Belege und speichere Änderungen als separates Projekt bzw. separate Kopie.
 
-Für die fertige Windows-Version ist **keine Python-Installation** notwendig.
+Für die fertigen Windows-Pakete ist **keine Python-Installation** erforderlich. Die EXE und der Installer sind nicht Authenticode-signiert; Windows SmartScreen kann deshalb warnen. Nutze keine unbekannten oder passwortgeschützten Drittanbieter-Archive anstelle der offiziellen Downloads.
 
-## 🔎 Was kann ECU Studio AI?
+## 🔎 Was ist neu in v1.21.0?
 
-- **Kennfelderkennung:** Kandidaten für Kennfelder, Kennlinien und Achsen finden und in Tabellen-, 2D-, 3D- oder Heatmap-Ansichten untersuchen.
-- **Nachvollziehbare Belegstufen:**
-  - **Code-Beleg:** Programmcode verweist auf die Daten; die TriCore-Codeanalyse ist experimentell.
-  - **Strukturbeleg:** Anordnung, Datensatzkopf oder Achsenstruktur liefern Hinweise.
-  - **Datenmuster-Vermutung:** nur ein auffälliges Datenmuster – bitte manuell überprüfen.
-- **Definitionen:** Mit vorhandenen XDF-, A2L/DAMOS-, RomRaider- oder CSV-Definitionen arbeiten.
-- **Bearbeiten & Vergleichen:** Änderungen nachvollziehen, Undo nutzen, ORI/MOD-Dateien und Softwarestände vergleichen. Die Originaldatei bleibt unverändert.
-- **Checksummen & Integrität (ab 1.20.0):** ausgewählte Verfahren prüfen, Ergebnisse differenziert anzeigen und Korrekturen nur unter belegten Voraussetzungen mit Vorschau als Kopie exportieren. Ab 1.20.1 kommen weitere ME7-Prüfsummen (nur Prüfung) und ein getrennter Signaturstatus hinzu.
+- **Kennfelderkennung:** zusätzliche TriCore-Codebelege, Kennlinien und Datensätze mit gemischten Achsbreiten; neue TriCore-Codefunde sind als experimentell gekennzeichnet.
+- **Datentypen und Achsen:** Wertebreite, Vorzeichen und Byte-Reihenfolge mit getrennten Belegen; offene Fälle tragen „?“. Achsenidentität und gemeinsame Achsen werden separat ausgewiesen.
+- **Bearbeitung:** zentrale Schreibprüfung vor jeder Byteänderung; Überschneidungen und betroffene Achsen werden geprüft, unklare gemeinsame Achsen bleiben gesperrt.
+- **Smart Map Transfer:** nachvollziehbare Übertragung von Änderungen zwischen bestätigten, kompatiblen Kennfeldern. Unterschiedliche oder vertauschte Achsrollen blockieren die Übertragung.
+- **Stabilität:** gekennzeichneter eingeschränkter Start bei beschädigten lokalen Daten, verbesserte Projektprüfung und Wiederherstellung.
+- **ECU-Unterstützung:** unter **Hilfe → Unterstützte Steuergeräte …** findest du die Übersicht pro Familie und Funktion.
 
-Die Belegstufe ist **keine Prozentwahrscheinlichkeit**. Details und Messgrenzen stehen in der [ECU-Unterstützungsmatrix](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/ECU_SUPPORT.md).
+Die vollständigen [Release Notes für 1.21.0](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.21.0/docs/RELEASE_NOTES_1.21.0.md) erklären Änderungen und bekannte Grenzen auf Deutsch und Englisch.
+
+## 🧭 Belege statt Trefferwahrscheinlichkeiten
+
+| Stufe | Bedeutung |
+| --- | --- |
+| Code-Beleg | Programmcode verweist auf Daten; neue TriCore-Codebelege bleiben experimentell. |
+| Strukturbeleg | Datensatzkopf, Achsenstruktur oder andere zusammenhängende Merkmale. |
+| Datenmuster-Vermutung | Auffällige Datenanordnung ohne stärkere Belege; besonders sorgfältig prüfen. |
+
+Namen, Einheiten, Skalierungen und Funktionen kommen aus passenden Definitionen oder fachlicher Prüfung, nicht aus Vermutungen. Funktionshypothesen sind experimentell und standardmäßig ausgeschaltet. Die [ECU-Unterstützungsmatrix](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.21.0/docs/ECU_SUPPORT_MATRIX.md) erläutert den Messstand und seine Grenzen; die bisherigen Referenzmessungen sind nicht unabhängig validiert.
 
 ## 🛡️ Checksummen, Signaturen und Grenzen
 
-Version 1.20.1 unterstützt bestimmte Bosch-Multipoint-Tabellen (ME7.x, ME9, MED9) sowie die teilweise Prüfung einzelner EDC16-/EDC17-Bereiche. Neu ist die **Prüfung** weiterer ME7-Prüfsummen (ROMSYS, CRC-Tabelle, Hauptdaten, Hauptprogramm): an einem Original gemessen, **nicht unabhängig validiert** und **nie automatisch korrigiert**. **Keine der untersuchten Originaldateien erreicht eine vollständige Checksummenabdeckung.** Für keine Steuergerätefamilie liegt ein vertrauenswürdiger Schlüssel vor, deshalb ist **keine Herstellersignatur verifiziert**; eine Korrektur ist kein Ersatz für diese Signaturen und keine Freigabe zum Flashen.
+Die Unterstützung bleibt auf ausgewählte, belegte Verfahren begrenzt. Weitere ME7-Prüfsummen (ROMSYS, CRC-Tabelle, Hauptdaten, Hauptprogramm) werden seit 1.20.1 geprüft, aber nicht automatisch korrigiert; EDC16-/EDC17-Korrekturen bleiben ohne erforderlichen OEM-Nachweis gesperrt. Keine untersuchte Originaldatei erreicht bislang vollständige Checksummenabdeckung. Digitale OEM-Signaturen werden getrennt ausgewiesen und nicht umgangen oder verändert.
 
-- [Checksummen und Integrität – technische Dokumentation](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/CHECKSUMMEN.md)
-- [Unterstützte und nicht validierte Steuergeräte](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/ECU_SUPPORT.md)
-- [Modellkarte und Herkunft der Lerndaten](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/MODELLKARTE.md)
+Siehe [Checksummen & Integrität](https://github.com/PCTestAdmin/ECU-Studio-AI/wiki/Checksummen-und-Integritaet) und [technische Dokumentation](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.21.0/docs/CHECKSUMMEN.md).
 
-## 🔄 Updates und bekannte Einschränkungen
+## 🔄 Updates und Datenschutz
 
-Updates können in der Anwendung über **Einstellungen → Jetzt nach Updates suchen** geprüft werden. Das Programm kontrolliert beim Download die veröffentlichten Prüfsummen und unterstützt die Wiederherstellung der vorherigen Version.
+- Updates: **Einstellungen → Jetzt nach Updates suchen**. Automatische Update-Suche ist ab Werk aus.
+- Der stabile Kanal bietet keine Vorabversionen an; Testversionen sind nur auf ausdrücklichen Wunsch über den Testkanal verfügbar.
+- Update nach Prüfung bestätigen oder ablehnen. Bei Bedarf **Vorherige Version wiederherstellen …** nutzen.
+- Von 1.20.0 aus empfiehlt sich ein Update über den aktuellen offiziellen Installer statt des alten In-App-Updaters. Den Programmordner nicht pauschal manuell löschen, da eigene oder veränderte Dateien darin liegen können. Historische Details: [Release Notes 1.20.1](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.20.1/docs/RELEASE_NOTES_1.20.1.md).
+- In der stabilen Version 1.21.0 laufen Analyse und KI lokal. Keine automatische Telemetrie, keine Firmware-Uploads. Der lokale Tester-Assistent exportiert nach Zustimmung nur zusammengefasste Zählwerte.
 
-**Neu in 1.20.1** ([Release Notes](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/RELEASE_NOTES_1.20.1.md)): Die Deinstallation nach einem In-App-Update hinterlässt keine Programmdateien mehr. Update-Sicherungen werden weder vom Deinstaller noch vom Updater als Ganzes gelöscht, sondern Datei für Datei geprüft; eigene und veränderte Dateien bleiben (gegebenenfalls in `ECU-Studio-AI.backup.erhalten`). Lässt sich eine Sicherung nicht sicher beiseitelegen, bricht der Vorgang ab, ohne etwas zu verändern.
+## 🧪 Mitmachen und Feedback
 
-Weiterhin gilt: Die EXE und der Installer sind **nicht** per Authenticode signiert (Windows SmartScreen kann warnen); die Echtheit lässt sich über die veröffentlichten SHA-256-Werte und die GitHub-Build-Attestierung prüfen.
+| Du möchtest … | Hier entlang |
+| --- | --- |
+| Eine Frage stellen oder eine Idee diskutieren | [GitHub Discussions](https://github.com/PCTestAdmin/ECU-Studio-AI/discussions) |
+| Einen Fehler melden | [GitHub Issues](https://github.com/PCTestAdmin/ECU-Studio-AI/issues) |
+| Die Erkennung lokal prüfen | [Tester-Anleitung (DE)](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.21.0/docs/BETA_TESTER_ANLEITUNG.md) · [Tester guide (EN)](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.21.0/docs/BETA_TESTER_GUIDE.md) |
+| Eine Sicherheitslücke vertraulich melden | [SECURITY.md](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/SECURITY.md) |
 
-> **Update-Hinweis für Installationen von 1.20.0:** Die Verbesserungen wirken erst, wenn der Installer ab 1.20.1 einmal ausgeführt wurde oder ein Update von einer bereits installierten 1.20.1 aus erfolgt. Das In-App-Update von 1.20.0 auf 1.20.1 läuft noch mit dem alten Updater von 1.20.0: Er ersetzt eine bereits vorhandene Update-Sicherung noch vollständig, und nach einer Deinstallation können drei Programmdateien zurückbleiben: `_internal\app\ecu_studio\core\firmware_signatures.py`, `_internal\app\ecu_studio\core\me7_checksums.py` und `_internal\uninstall_cleanup.ps1`. Empfohlen: von 1.20.0 aus direkt mit `ECU-Studio-AI-1.20.1-setup.exe` aktualisieren ([Release v1.20.1](https://github.com/PCTestAdmin/ECU-Studio-AI/releases/tag/v1.20.1)). Abhilfe nach einem In-App-Update: eine **Reparaturinstallation**. Führe dazu den Installer von 1.20.1 einmal über die bestehende Installation aus. Hast du schon deinstalliert, führe den Installer aus und deinstalliere danach erneut. **Bitte lösche den Programmordner `%LOCALAPPDATA%\Programs\ECU-Studio-AI` nicht als Ganzes von Hand:** Er kann eigene oder veränderte Dateien enthalten. Deine Projekte und Einstellungen liegen außerhalb dieses Ordners.
+Bitte keine Firmware, proprietären Definitionsdateien, persönlichen Daten oder Zugangsdaten in öffentlichen Meldungen teilen.
 
-## 📚 Weiterführende Links
+## 🗺️ Ausblick auf v1.22 – in Entwicklung
+
+Die nächste Version befindet sich in Entwicklung und ist **noch nicht veröffentlicht**. Geplant sind unter anderem verbesserte Kennfelderkennung und Achsensuche (experimentelle Verfahren), ein freiwilliges Community Center mit Feedback-Funktionen und Russisch als dritte Sprache. Die [öffentliche Vorschau](https://github.com/PCTestAdmin/ECU-Studio-AI/pull/65) zeigt den bisherigen Stand; sie ist kein Release und keine Zusage zur Erkennungsqualität auf realer Firmware.
+
+## 📚 Weiterführende Dokumentation
 
 | Thema | Dokumentation |
 | --- | --- |
-| Installation und Funktionsübersicht | [README](https://github.com/PCTestAdmin/ECU-Studio-AI#readme) |
-| Unterstützte Steuergeräte und Validierung | [ECU_SUPPORT.md](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/ECU_SUPPORT.md) |
-| Entwicklung je Version | [PROGRESS.md](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/PROGRESS.md) |
-| Änderungen | [CHANGELOG.md](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/CHANGELOG.md) |
-| Fragen und Ideen | [GitHub Discussions](https://github.com/PCTestAdmin/ECU-Studio-AI/discussions) |
-| Fehler melden | [GitHub Issues](https://github.com/PCTestAdmin/ECU-Studio-AI/issues) |
-| Sicherheitslücken | [SECURITY.md](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/SECURITY.md) |
+| Funktionsübersicht | [Deutsch](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/README.de.md) · [English](https://github.com/PCTestAdmin/ECU-Studio-AI#readme) |
+| Stabile Release Notes | [v1.21.0](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.21.0/docs/RELEASE_NOTES_1.21.0.md) |
+| ECU-Unterstützung und Messgrenzen | [Support-Matrix](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.21.0/docs/ECU_SUPPORT_MATRIX.md) |
+| KI-Modelle und Datengrundlage | [Modellkarte](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.21.0/docs/MODELLKARTE.md) |
+| Fortschritt | [Roadmap](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/ROADMAP.md) · [Progress](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/PROGRESS.md) · [Changelog](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/CHANGELOG.md) |
 
 ---
 
-**English:** ECU Studio AI is an open-source Windows workbench for inspecting calibration maps and ECU/TCU data. Map detections are hypotheses with evidence types, not guaranteed matches. Checksum support is partial, OEM digital signatures are not verified, and **no flashing approval is provided**. Start with the [English README summary](https://github.com/PCTestAdmin/ECU-Studio-AI#readme) and the [latest release](https://github.com/PCTestAdmin/ECU-Studio-AI/releases/latest).
+## English
 
-*Dokumentationsstand: 14. November 2026 · ECU Studio AI 1.20.1*
+ECU Studio AI is a free, GPL-3.0 open-source ECU/TCU calibration workbench for Windows. No password, licence key, activation or account is required to use the stable version. Download the [official release](https://github.com/PCTestAdmin/ECU-Studio-AI/releases/latest), read the [English documentation](https://github.com/PCTestAdmin/ECU-Studio-AI#readme) and [v1.21.0 release notes](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.21.0/docs/RELEASE_NOTES_1.21.0.md#english). Map detections are unreviewed hypotheses; checksum support is partial, OEM signatures are not verified, and **no flashing approval is provided**. The upcoming v1.22 is in development.
+
+*Dokumentationsstand: 21. Dezember 2026 · stabile Version 1.21.0*

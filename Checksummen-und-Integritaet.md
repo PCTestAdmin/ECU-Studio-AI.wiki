@@ -2,7 +2,7 @@
 
 [← Wiki-Startseite](https://github.com/PCTestAdmin/ECU-Studio-AI/wiki) · [Kennfelderkennung](https://github.com/PCTestAdmin/ECU-Studio-AI/wiki/Kennfelderkennung) · [Kennfeldeditor](https://github.com/PCTestAdmin/ECU-Studio-AI/wiki/Kennfeldeditor)
 
-Ab **ECU Studio AI 1.20.0** gibt es eine gemeinsame Prüfung für ausgewählte Prüfsummenverfahren. Sie zeigt ausdrücklich, **welche Bereiche tatsächlich geprüft sind und welche nicht**.
+Seit **ECU Studio AI 1.20.0** gibt es eine gemeinsame Prüfung für ausgewählte Prüfsummenverfahren. Die hier beschriebenen Funktionen gelten für die stabile Version **1.21.0**. Sie zeigt ausdrücklich, **welche Bereiche tatsächlich geprüft sind und welche nicht**.
 
 > ⚠️ **Keine Flashfreigabe:** Keine der bisher untersuchten Originaldateien erreicht eine vollständige Checksummenabdeckung. Digitale Herstellersignaturen werden nicht kryptografisch geprüft. Eine korrigierte Datei ist **nicht automatisch flashbereit**.
 
@@ -31,13 +31,14 @@ Ab **ECU Studio AI 1.20.0** gibt es eine gemeinsame Prüfung für ausgewählte P
 | Verfahren/Familie | Prüfung | Korrektur |
 | --- | --- | --- |
 | **Bosch-Multipoint** (ME7.x, ME9, MED9) | Unabhängig belegte Tabellenwerte; 199 von 199 Referenzwerten reproduziert. | Unter klaren Freigaberegeln möglich. |
+| **Weitere ME7-Prüfsummen** (ab 1.20.1) | ROMSYS, CRC-Tabelle, Hauptdaten-Prüfsumme, Hauptprogramm; am Original gemessen, nicht unabhängig validiert. | Nur Prüfung, keine automatische Korrektur. |
 | **EDC16** | Einzelne belegte Bereiche. | Ohne signierten OEM-Nachweis gesperrt. |
 | **MED17 / EDC17** | Einzelne Blockprüfungen; EDC17CP09: 8 von 11 Strukturen bestätigt, 3 offen. | Ohne signierten OEM-Nachweis gesperrt. |
 | **Geprüftes, SHA-256-gebundenes Profil** | Nur ausdrücklich deklarierte Prüffelder. | Unter Profilbedingungen möglich. |
 | **Andere/generische Kandidaten** | Höchstens als experimenteller Hinweis. | Keine automatische Korrektur. |
 | **Digitale Herstellersignaturen** | Nicht kryptografisch validiert. | Werden nicht erzeugt, umgangen oder verändert. |
 
-Für ME7 fehlen unter anderem ROMSYS-, CRC- und weitere Programm-/Hauptprüfsummen. Für Siemens/Continental und andere Familien fehlen zum Teil validierte Prüfverfahren.
+Für ME7 fehlen weiterhin unter anderem Hauptdaten-CRC32 und indirekte CRC-Blöcke; die oben genannten zusätzlichen ME7-Prüfsummen werden dagegen seit 1.20.1 geprüft. Für Siemens/Continental, MG1/MD1 und weitere Familien fehlen validierte Prüfverfahren ganz oder teilweise. Maßgeblich sind die [technische Prüfsummen-Dokumentation](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.21.0/docs/CHECKSUMMEN.md) und die [Support-Matrix](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.21.0/docs/ECU_SUPPORT_MATRIX.md).
 
 ## 4. Was passiert bei einer Korrektur?
 
@@ -66,13 +67,17 @@ Der Export-/Preflight-Bericht trennt sechs Dinge:
 
 Auch wenn alle Prüffelder eines **Teilprofils** stimmen, darf daraus kein grüner Gesamtstatus abgeleitet werden. Ohne vollständige Abdeckung bleibt eine geänderte Datei entsprechend gekennzeichnet.
 
-## 6. Neu in 1.20.1
+## 6. Weiterentwicklung seit 1.20.1
 
-Veröffentlicht am 14.11.2026 mit [Release v1.20.1](https://github.com/PCTestAdmin/ECU-Studio-AI/releases/tag/v1.20.1) ([Release Notes](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/RELEASE_NOTES_1.20.1.md)). Einzelheiten und Nachweise stehen in den Pull Requests.
+Veröffentlicht am 14.11.2026 mit [Release v1.20.1](https://github.com/PCTestAdmin/ECU-Studio-AI/releases/tag/v1.20.1) ([Release Notes](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.21.0/docs/RELEASE_NOTES_1.20.1.md)). Einzelheiten und Nachweise stehen in den Pull Requests.
 
 - **Weitere ME7-Prüfsummen, nur Prüfung** ([PR #26](https://github.com/PCTestAdmin/ECU-Studio-AI/pull/26)): ROMSYS, CRC-Tabelle, Hauptdaten-Prüfsumme und Hauptprogramm. Sie sind an einem Original gemessen, nicht unabhängig validiert, und werden **nie automatisch korrigiert**. Der Status bleibt „Unvollständige Prüfung“.
 - **Korrektur nie auf Kosten stimmender Prüfsummen:** Würde eine Korrektur eine bisher stimmende Prüfsumme falsch machen, wird sie verweigert. Bleiben nicht korrigierbare Prüfsummen falsch, warnt die Vorschau, und die Datei bleibt „Unterstützt und ungültig“.
 - **Signaturstatus** ([PR #27](https://github.com/PCTestAdmin/ECU-Studio-AI/pull/27)): sechs klar getrennte Zustände. „Gültig“ gibt es nur nach einer echten kryptografischen Prüfung mit einem vertrauenswürdigen Schlüssel, nie mit einem Schlüssel aus der Datei selbst. Für keine Steuergerätefamilie liegt bisher ein solcher Schlüssel vor. Deshalb ändert sich an der Anzeige echter Dateien nichts.
+
+### Zentrale Schreibprüfung in 1.21.0
+
+Auch eine Checksummenkorrektur durchläuft die zentrale Schreibprüfung vor einer Byteänderung. Betroffene Kennfelder und gespeicherte Achsen werden dabei berücksichtigt. Die technischen Freigaberegeln für Prüfsummenkorrekturen und die getrennte Anzeige der Signaturen bleiben bestehen. Die neue Anwendungsversion stellt keine zusätzlich validierte OEM-Signatur oder vollständige Checksummenabdeckung in Aussicht.
 
 ## 7. Häufige Fragen
 
@@ -84,6 +89,8 @@ Veröffentlicht am 14.11.2026 mit [Release v1.20.1](https://github.com/PCTestAdm
 
 **Darf ich die Datei nach der Korrektur flashen?** Diese Entscheidung kann das Programm nicht treffen. Eine zusätzliche fachliche, technische und gegebenenfalls rechtliche Prüfung bleibt erforderlich.
 
-**Technische Details und Nachweise:** [docs/CHECKSUMMEN.md](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/CHECKSUMMEN.md) · [ECU-Unterstützung](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/ECU_SUPPORT.md) · [Release Notes 1.20.1](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/RELEASE_NOTES_1.20.1.md) · [Release Notes 1.20.0](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/RELEASE_NOTES_1.20.0.md)
+**Technische Details und Nachweise:** [docs/CHECKSUMMEN.md](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.21.0/docs/CHECKSUMMEN.md) · [ECU-Unterstützung](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.21.0/docs/ECU_SUPPORT.md) · [Release Notes 1.20.1](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.21.0/docs/RELEASE_NOTES_1.20.1.md) · [Release Notes 1.20.0](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.21.0/docs/RELEASE_NOTES_1.20.0.md)
 
-*Stand: ECU Studio AI 1.20.1 · 14.11.2026*
+[Release Notes 1.21.0](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.21.0/docs/RELEASE_NOTES_1.21.0.md)
+
+*Stand: ECU Studio AI 1.21.0 · 21.12.2026*

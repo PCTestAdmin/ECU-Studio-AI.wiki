@@ -83,13 +83,17 @@ Die [stabile Version v1.21.0](https://github.com/PCTestAdmin/ECU-Studio-AI/relea
 
 | In Entwicklung | Was die Vorschau zeigt |
 | --- | --- |
-| [Community Center](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/PREVIEW_1.22.de.md#community-center) | Meldungen lokal entwerfen und vor dem Teilen prüfen. Die GitHub-Anmeldung ist freiwillig. Öffentliche Issues dürfen keine vertraulichen Daten enthalten. |
+| [Community Center](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/PREVIEW_1.22.de.md#community-center) | Meldungen lokal entwerfen, die Zeichenlimits beachten und vor dem Teilen die vollständige JSON-Vorschau prüfen. Die GitHub-Anmeldung ist freiwillig. Öffentliche Issues dürfen keine vertraulichen Daten enthalten. |
 | [Experimentelle Kennfelderkennung](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/PREVIEW_1.22.de.md#synthetischer-vergleich) | Lesart-Suche und Tiefenscan sind in der Vorschau standardmäßig deaktiviert. v113 bleibt das Standardmodell. |
-| [Russische Oberfläche](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/ROADMAP.md) | Als dritte Sprache geplant. Die stabile Ausgabe unterstützt Deutsch und Englisch. |
+| [Russische Oberfläche](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/ROADMAP.md) | Die Oberfläche und der Installer werden ins Russische übersetzt. Die maschinell vorbereiteten Texte benötigen eine fachliche Prüfung durch Muttersprachler. Die stabile Ausgabe unterstützt Deutsch und Englisch. |
 
 **So liest du die Messwerte**
 
 Der Tiefenscan in dev2 fand 482 von 1.357 künstlich erzeugten Kennfeldern exakt und lieferte 486 Fehlfunde. Das entspricht 22 zusätzlichen exakten Treffern gegenüber dev1. Alle zusätzlichen Treffer stammen aus einem der beiden Generatoren. Diese Messung erlaubt keine Aussage zur Trefferquote auf realen Steuergeräten.
+
+**Neuer Vergleich auf anderen Testdaten**
+
+Auf 96 weiteren synthetischen Abbildern mit 1.436 Referenzen erzielten dev3 und dev4 jeweils 515 exakte Treffer und 490 Fehlfunde. Die Kalibrierung der Schätzwerte im Tiefenscan verbesserte sich im Offline-Test. Die Achsenzuordnung blieb gleich. Die beiden Testreihen verwenden unterschiedliche Referenzen und sind deshalb nur innerhalb derselben Reihe vergleichbar.
 
 ## 📚 Weiterführende Dokumentation
 
@@ -107,6 +111,6 @@ Der Tiefenscan in dev2 fand 482 von 1.357 künstlich erzeugten Kennfeldern exakt
 
 ECU Studio AI is a free, GPL-3.0 open-source ECU/TCU calibration workbench for Windows. No password, licence key, activation or account is required to use the stable version. Download the [official release](https://github.com/PCTestAdmin/ECU-Studio-AI/releases/latest), read the [English documentation](https://github.com/PCTestAdmin/ECU-Studio-AI#readme) and [v1.21.0 release notes](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/v1.21.0/docs/RELEASE_NOTES_1.21.0.md#english). Map detections are unreviewed hypotheses. Checksum support is partial, OEM signatures are not verified, and **no flashing approval is provided**.
 
-**Version 1.22 is in development and has not been released.** The [English preview](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/PREVIEW_1.22.md) covers the optional Community Center, plans for Russian language support and experimental map detection. The benchmarks use synthetic images. They cannot predict results on real firmware.
+**Version 1.22 is in development and has not been released.** The [English preview](https://github.com/PCTestAdmin/ECU-Studio-AI/blob/main/docs/PREVIEW_1.22.md) covers the optional Community Center, Russian localization under review and experimental map detection. The benchmarks use synthetic images. They cannot predict results on real firmware.
 
-*Dokumentationsstand: 21. Dezember 2026 · stabile Version 1.21.0*
+*Dokumentationsstand: 22. Dezember 2026 · stabile Version 1.21.0*
